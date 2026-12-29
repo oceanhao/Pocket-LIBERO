@@ -81,6 +81,7 @@ export function buildLayout(){
           </div>
           <button id="camBack" data-do="orbit" hidden class="btn outline">${icon('ArrowLeft',16)}${tr('返回三维视角','Back to 3D')}</button>
           <div id="orbitTip">${icon('Mouse',15)}${tr('拖动旋转 · 滚轮缩放','Drag to rotate · Scroll to zoom')}</div>
+          <span id="mobileOrbitHint" hidden></span>
           <button id="mobileOrbitToggle" data-do="mobile-orbit" type="button" aria-pressed="false" hidden></button>
           <span id="camName" hidden></span>
           <div id="finish" hidden></div>

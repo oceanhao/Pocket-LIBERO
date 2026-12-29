@@ -55,12 +55,25 @@ try:
                 assert data["screen"]["bottom"] <= data["camera"]["top"] < data["sceneTools"]["top"], data
                 assert data["camera"]["bottom"] <= height + 10, data
                 assert "pan-y" in data["touch"], data
-                # Test the actual touch gesture in Chromium, not a programmatic scroll.
+                # A real horizontal drag must change the rendered camera without a mode switch.
+                # A vertical drag must still scroll the page in the same default mode.
                 cdp = context.new_cdp_session(page)
                 box = page.locator("#world").bounding_box()
                 x = box["x"] + box["width"] * .5
                 y = min(box["y"] + box["height"] * .78, height - 10)
+                before = page.locator("#world").screenshot()
                 start = page.evaluate("scrollY")
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+                for n in range(1,7):
+                    cdp.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":x+n*18,"y":y}]})
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+                page.wait_for_timeout(400)
+                assert page.locator("#world").screenshot() != before, "horizontal touch did not change 3D camera"
+                assert abs(page.evaluate("scrollY") - start) < 5, "horizontal touch scrolled page"
+                start = page.evaluate("scrollY")
+                box = page.locator("#world").bounding_box()
+                x = box["x"] + box["width"] * .5
+                y = min(box["y"] + box["height"] * .78, height - 10)
                 cdp.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
                 for n in range(1,7):
                     cdp.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":x,"y":y-n*18}]})
@@ -69,6 +82,20 @@ try:
                 page.locator("#mobileOrbitToggle").click()
                 expect(page.locator("#mobileOrbitToggle")).to_have_attribute("aria-pressed","true")
                 assert page.locator("#world").evaluate("s => getComputedStyle(s).touchAction") == "none"
+                # In full mode, vertical drag changes the camera without scrolling.
+                page.locator("#world").scroll_into_view_if_needed()
+                box = page.locator("#world").bounding_box()
+                x = box["x"] + box["width"] * .5
+                y = box["y"] + box["height"] * .65
+                before = page.locator("#world").screenshot()
+                start = page.evaluate("scrollY")
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+                for n in range(1,6):
+                    cdp.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":x,"y":y-n*12}]})
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+                page.wait_for_timeout(400)
+                assert page.locator("#world").screenshot() != before, "full mode vertical touch did not change 3D camera"
+                assert abs(page.evaluate("scrollY") - start) < 5, "full mode touch scrolled page"
                 page.locator("#mobileOrbitToggle").click()
                 expect(page.locator("#mobileOrbitToggle")).to_have_attribute("aria-pressed","false")
                 assert "pan-y" in page.locator("#world").evaluate("s => getComputedStyle(s).touchAction")

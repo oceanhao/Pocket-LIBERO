@@ -47,7 +47,7 @@ export class Viewer{
   private frames=0
   private prevDrag=false
   private phoneLayout=matchMedia('(max-width: 620px)')
-  private touchPhone=matchMedia('(max-width: 620px) and (pointer: coarse)')
+  private touchPhone=matchMedia('(max-width: 620px) and (any-pointer: coarse)')
   private touchOrbit=false
   private placing=false
   private onMobileMode=()=>{
@@ -108,23 +108,27 @@ export class Viewer{
       slot.hidden=true
     }
   }
+  private isTouchPhone(){return this.phoneLayout.matches&&(this.touchPhone.matches||navigator.maxTouchPoints>0)}
   private syncTouchOrbit(){
-    const phone=this.touchPhone.matches, firstPerson=this.view.startsWith('cam')
-    const rotate=!phone||this.touchOrbit
-    this.studio.controls.enabled=!firstPerson&&!this.placing&&rotate
-    const screen=by('screen'),button=by<HTMLButtonElement>('mobileOrbitToggle')
-    if(phone)screen.dataset.mobileOrbit=rotate&&!this.placing?'rotate':'scroll'
+    const phone=this.isTouchPhone(), firstPerson=this.view.startsWith('cam')
+    const rotate=phone&&this.touchOrbit
+    // Native pan-y reserves vertical gestures for page scrolling while OrbitControls
+    // still receives horizontal drags. Full rotation mode opts into all gestures.
+    this.studio.controls.enabled=!firstPerson&&!this.placing
+    const screen=by('screen'),button=by<HTMLButtonElement>('mobileOrbitToggle'),hint=by('mobileOrbitHint')
+    if(phone)screen.dataset.mobileOrbit=rotate&&!this.placing?'rotate':'auto'
     else delete screen.dataset.mobileOrbit
-    button.hidden=!phone||firstPerson||this.placing
+    button.hidden=hint.hidden=!phone||firstPerson||this.placing
     button.setAttribute('aria-pressed',String(phone&&rotate))
-    button.textContent=rotate?tr('完成 · 滑动网页','Done · scroll page'):tr('旋转 3D','Rotate 3D')
-    button.title=rotate?tr('退出三维拖动，恢复网页滚动','Exit 3D rotation and scroll the page'):tr('启用三维拖动，默认滑动网页','Enable 3D rotation; page scroll is the default')
+    hint.textContent=rotate?tr('拖动旋转 · 双指缩放','Drag · pinch to zoom'):tr('左右旋转 · 上下滚动','↔ Rotate · ↕ Scroll')
+    button.textContent=rotate?tr('完成 · 返回滚动','Done · scroll'):tr('360° 自由旋转','360° free rotate')
+    button.title=rotate?tr('恢复左右旋转、上下滚动','Return to horizontal rotation and vertical scrolling'):tr('启用全方向旋转及双指缩放','Enable all-direction rotation and pinch zoom')
     button.setAttribute('aria-label',button.title)
-    if(phone)canvas('world').setAttribute('aria-label',rotate?tr('三维旋转已启用','3D rotation enabled'):tr('滑动滚动网页，点旋转 3D 可交互','Swipe to scroll the page; tap Rotate 3D to interact'))
+    if(phone)canvas('world').setAttribute('aria-label',rotate?tr('三维旋转已启用','3D rotation enabled'):tr('左右拖动旋转，上下滑动滚动网页，点击360°自由旋转可全方向操作','Drag sideways to rotate, vertically to scroll the page; tap 360° free rotate for full control'))
     else canvas('world').setAttribute('aria-label',tr('三维视图，拖动旋转，滚轮缩放','3D view. Drag to rotate and scroll to zoom.'))
   }
   toggleTouchOrbit(){
-    if(!this.touchPhone.matches||this.view.startsWith('cam')||this.placing)return
+    if(!this.isTouchPhone()||this.view.startsWith('cam')||this.placing)return
     this.touchOrbit=!this.touchOrbit
     this.syncTouchOrbit()
   }

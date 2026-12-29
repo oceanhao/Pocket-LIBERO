@@ -1,0 +1,36 @@
+name: Verify and publish mobile touch refinement
+on:
+  push:
+    branches: [main]
+    paths:
+      - project/src/viewer.ts
+      - project/src/mobile.css
+      - project/src/layout.ts
+      - project/tests/responsive.py
+      - .github/workflows/mobile-touch-release.yml
+permissions:
+  contents: write
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npm run check && npm test && node tools/sync-pages.mjs
+        working-directory: project
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python project/tests/responsive.py
+      - name: Publish generated site assets
+        run: |
+          git diff --stat
+          git add -A -- index.html assets
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish mobile touch refinement'
+          git push origin HEAD:main

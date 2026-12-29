@@ -83,8 +83,8 @@
 }
 
 
-/* Mobile interaction priority: the page scrolls until the user opts into 3D drag. */
-#mobileCameras[hidden], #mobileOrbitToggle[hidden] { display: none !important; }
+/* Direction-aware mobile gestures: horizontal orbit, vertical native scrolling. */
+#mobileCameras[hidden], #mobileOrbitToggle[hidden], #mobileOrbitHint[hidden] { display: none !important; }
 @media (max-width: 620px) {
   .nav { min-height: 58px; padding-block: 7px; }
   .headline { padding: 12px 0 14px; }
@@ -110,7 +110,9 @@
   #mobileOrbitToggle { position: absolute; bottom: 9px; right: 9px; z-index: 2; border: 1px solid #d9dde0; background: #ffffffee; color: #27313a; border-radius: 9px; padding: 0 11px; min-height: 40px; font-size: 12px; font-weight: 620; box-shadow: 0 2px 6px #17202a14; touch-action: manipulation; }
   #mobileOrbitToggle[aria-pressed=true] { background: #202427; color: white; border-color: #202427; }
   #screen:has(#mobileOrbitToggle:not([hidden])) #feedback { bottom: 55px; }
-  #screen[data-mobile-orbit=scroll] #world { touch-action: pan-y pinch-zoom !important; cursor: default; }
+  #mobileOrbitHint { position: absolute; bottom: 17px; left: 10px; z-index: 2; color: #34414c; background: #ffffffdd; padding: 4px 6px; border-radius: 5px; font-size: 11px; font-weight: 600; pointer-events: none; white-space: nowrap; }
+  #screen:has(#mobileOrbitToggle:not([hidden])) #orbitTip { display: none; }
+  #screen[data-mobile-orbit=auto] #world { touch-action: pan-y pinch-zoom !important; cursor: grab; }
   #screen[data-mobile-orbit=rotate] #world { touch-action: none !important; cursor: grab; }
 }
 
