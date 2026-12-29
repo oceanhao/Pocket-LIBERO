@@ -36,6 +36,6 @@ test('initial document and preview use the English title',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
   assert.match(html,/<html lang="en">/)
   const title=html.match(/<title>([^<]+)<\/title>/)[1]
-  assert.match(title,/A robot brain in [\d.]+ KB/)
+  assert.match(title,/Weights in 32 KB/)
   assert.ok(html.includes('property="og:title" content="'+title+'"'))
 })

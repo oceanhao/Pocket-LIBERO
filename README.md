@@ -26,7 +26,7 @@ Use a browser with WebGL 2 and WebAssembly. For public hosting, copy the site fi
 2. **Change the scene.** Pause with **Space**. Move the sun or drop a Duck or a Doll. Open **Compare** to see both camera views and the predicted action before and after your change, at the same step. Close it and press **→** to advance. Props can collide with the robot or move out of view. Orbiting the scene leaves the front and wrist cameras fixed to their mounts.
 3. **Change the policy.** Open **Edit weights → Try one edit** to change the Z-axis output bias. Compare the first action, then choose **Apply & run**. Export the draft before refreshing if you want to keep it.
 
-Scroll to **Inside the policy** under the task cards to see the active network, the actual output matrix and a short control loop. Click a colored cell to select that number in the editor. The download button saves the applied model. On phones the full desktop layout stays visible. Pinch outside the scene to zoom the page.
+Scroll to **Inside the policy** under the task cards to see the active network, the actual output matrix and a short control loop. Click a colored cell to select that number in the editor. The download button saves the applied model. On phones, the interface adapts to the viewport: the simulator, touch-friendly controls, cameras and editor stack vertically.
 
 ## Compare policies
 

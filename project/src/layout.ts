@@ -153,7 +153,7 @@ export function buildLayout(){
     </section>
     <section id="policyNotes" class="policy-notes" aria-labelledby="insideTitle" hidden></section>
   </main>
-  <footer class="shell"><span>Pocket LIBERO <i>·</i> MuJoCo 3.3.2 <i>·</i> WebAssembly</span>
+  <footer class="shell"><span>Pocket LIBERO <i>·</i> MuJoCo 3.3.2 <i>·</i> WebAssembly <i>·</i> <a href="https://fayo.ai/" target="_blank" rel="noopener noreferrer">fayo.ai ↗</a></span>
     <div><button data-do="licenses">${tr('开源许可','Licenses')}</button><button data-do="about">${tr('使用说明','How it works')}</button></div></footer>`
   by('drop').innerHTML=`<div>${icon('FileUp',34)}${tr('松开以加载本地 .bin 权重','Drop a local .bin file')}</div>`
   const n=['X','Y','Z','Rx','Ry','Rz',tr('夹爪','Grip')]

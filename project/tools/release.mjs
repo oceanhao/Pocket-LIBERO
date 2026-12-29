@@ -113,11 +113,11 @@ function withoutPreview(page){
 }
 
 function metadata(page,info){
-  const size=(info.bytes/1000).toFixed(1)+' KB'
+  const size=info.bytes<=32000?'32 KB':(info.bytes/1000).toFixed(1)+' KB'
   const description='Try a '+info.parameters.toLocaleString('en-US')+'-parameter policy ('+
     info.bytes.toLocaleString('en-US')+' bytes) on 40 LIBERO tasks in your browser.'
-  return page.replace(/<title>.*?<\/title>/,'<title>Pocket LIBERO · A robot brain in '+size+'</title>')
-    .replace(/(<meta property="og:title" content=")[^"]*"/,'$1Pocket LIBERO · A robot brain in '+size+'"')
+  return page.replace(/<title>.*?<\/title>/,'<title>Pocket LIBERO · Weights in '+size+'</title>')
+    .replace(/(<meta property="og:title" content=")[^"]*"/,'$1Pocket LIBERO · Weights in '+size+'"')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,'$1'+description+'"')
 }
 

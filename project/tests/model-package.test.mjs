@@ -79,7 +79,7 @@ function checkBundle(output,manifest,expected){
     assert.deepEqual(Buffer.from(inline[name],'base64'),bytes)
   }
   const {info}=unpack(expected[manifest.file])
-  const size=(info.bytes/1000).toFixed(1)+' KB'
+  const size=info.bytes<=32000?'32 KB':(info.bytes/1000).toFixed(1)+' KB'
   const head=readFileSync(join(site,'index.html'),'utf8').split('</head>')[0]
   assert.equal(Buffer.from(zip['index.html']).toString().split('</head>')[0],head)
   const embedded=JSON.parse(head.split('<script id="policies">window.pocketFiles=')[1].split('</script>')[0])
@@ -93,8 +93,8 @@ function checkBundle(output,manifest,expected){
   assert.equal(page.split('window.pocketFiles=').length,2)
   for(const header of [head,page.split('</head>')[0]]){
     assert.match(header,/<html lang="en">/)
-    assert.ok(header.includes('<title>Pocket LIBERO · A robot brain in '+size+'</title>'))
-    assert.ok(header.includes('A robot brain in '+size))
+    assert.ok(header.includes('<title>Pocket LIBERO · Weights in '+size+'</title>'))
+    assert.ok(header.includes('Weights in '+size))
     assert.ok(header.includes(info.bytes.toLocaleString('en-US')+' bytes'))
   }
   if(manifest.sha256===json('public/model.json').sha256&&existsSync('public/preview.jpg')){

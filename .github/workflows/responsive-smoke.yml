@@ -1,0 +1,30 @@
+name: Check Pocket LIBERO responsive layout
+on:
+  push:
+    paths:
+      - '.github/workflows/responsive-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source
+        working-directory: project
+        run: |
+          npm ci
+          npm run check
+          node --test tests/locale.test.mjs
+      - name: Install isolated browser test dependency
+        run: |
+          python3 -m venv /tmp/pocket-test
+          /tmp/pocket-test/bin/python -m pip install playwright
+          /tmp/pocket-test/bin/python -m playwright install --with-deps chromium
+      - name: Verify phone and desktop rendering and live inference
+        run: /tmp/pocket-test/bin/python project/tests/responsive.py

@@ -1,0 +1,83 @@
+/* Phone-only layout. Keep the desktop workspace, rendering and controls unchanged. */
+@media (max-width: 620px) {
+  .shell { width: calc(100% - 24px); }
+  .nav { min-height: 64px; height: auto; padding-block: 10px; gap: 8px; }
+  .brand { flex: 0 0 auto; }
+  nav { justify-content: flex-end; gap: 5px; }
+  .nav .btn { min-height: 42px; padding-inline: 9px; }
+  .nav .btn.dark { width: 42px; }
+  .nav .btn.locale { padding-inline: 7px; }
+  .headline { padding: 18px 0; }
+  h1, :root:lang(en) h1 { font-size: clamp(28px, 7.3vw, 40px); line-height: 1.15; }
+  .subtitle { white-space: normal; gap: 8px; flex-wrap: wrap; }
+  .subtitle > span { line-height: 1.4; }
+  #policySwitch button { padding: 8px 11px; min-height: 34px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 15px; }
+  .stats button, .stats button:nth-child(2) { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 0 9px; }
+  .stats button:first-child { padding-left: 0; }
+  .stats button b { font-size: clamp(15px, 4.6vw, 20px); }
+  .stats button > span, .stats button:nth-child(2) > span { display: flex; font-size: 11px; line-height: 1.3; white-space: normal; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .workspace > * { min-width: 0; max-width: 100%; }
+  .player:not(.full):not(:fullscreen) #screen { min-height: clamp(300px, 88vw, 450px); aspect-ratio: auto; flex: auto; }
+  .hud { left: 8px; right: 8px; top: 8px; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+  .seed { height: 42px; max-width: 100%; }
+  .seed label { min-width: 0; padding-left: 5px; gap: 4px; }
+  .seed select { height: 34px; font-size: 16px; max-width: calc(8.5ch + 22px); }
+  .seed .random { min-width: 34px; height: 34px; padding: 0; }
+  .seed .random span { display: none; }
+  .view-tools { gap: 2px; }
+  .view-tools .tool { width: 32px; height: 32px; }
+  .view-tools i { margin-inline: 1px; }
+  .scene-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .scene-label { display: none; }
+  .scene-row .scene-drop, .scene-row button { min-width: 0; width: 100%; height: 40px; padding-inline: 3px; }
+  .scene-row .scene-drop span { display: none; }
+  #placeButton, #lightsButton, #clearProps { grid-column: span 2; background: var(--soft); margin: 0; }
+  .scene-row #lightsButton span { display: inline; }
+  #lightPanel { gap: 8px; padding: 10px; grid-template-columns: minmax(0,1fr); }
+  #lightPanel .light-row { grid-template-columns: auto 1fr auto; gap: 8px; }
+  #lightPanel .light-row input { grid-column: 2; grid-row: 1; }
+  #lightPanel .light-row output { grid-column: 3; grid-row: 1; }
+  .telemetry { min-height: 46px; height: auto; padding: 7px 10px; gap: 6px; flex-wrap: wrap; }
+  #spark { display: none; }
+  .timings { gap: 9px; margin-left: auto; }
+  .controls { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px 44px; grid-template-areas: "play play reset step" "count history speed speed"; gap: 7px; height: auto; padding: 10px; }
+  .controls #play { grid-area: play; width: 100%; height: 44px; min-width: 0; font-size: 14px; }
+  .controls .reset { grid-area: reset; margin: 0; }
+  .controls .next-step { grid-area: step; display: flex; }
+  .controls .history { grid-area: history; }
+  .controls .tool { width: 44px; height: 42px; background: var(--soft); }
+  .controls .tool.selected { background: var(--ink); color: white; }
+  .controls .step-stats { grid-area: count; min-width: 0; justify-content: flex-start; white-space: normal; }
+  #count { display: block; font-size: 12px; }
+  #count b { font-size: 15px; }
+  .controls .speed { grid-area: speed; width: 100%; height: 42px; }
+  .controls .speed select { width: 100%; padding-left: 12px; padding-right: 21px; font-size: 13px; }
+  #observations { padding: 0 14px; }
+  aside .signals { display: block; }
+  .signals .row { display: flex; justify-content: space-between; }
+  .signals .bars { margin-top: 12px; gap: 8px; }
+  .signals .bars > div > span { height: 40px; }
+  .views { gap: 8px; }
+  .cam { width: calc(50% - 4px); aspect-ratio: 1; }
+  #editor { padding: 14px; width: 100%; }
+  #editor .lab-head, #editor .transforms, #editor .lab-actions { flex-wrap: wrap; }
+  #editor .lab-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #weightsText { min-height: 145px; }
+  #picks .pick { width: 68%; }
+  .shelf .row { gap: 12px; }
+  .shelf-all { text-align: right; }
+  footer { padding: 22px 0 28px; line-height: 1.7; }
+  footer > div { gap: 14px; }
+  dialog { max-height: 90dvh; }
+}
+@media (max-width: 390px) {
+  .nav .btn.outline { width: 42px; }
+  .nav [data-do=model] span { display: none; }
+  .stats button { padding-inline: 6px; }
+  .stats button > span { font-size: 10px; }
+  .seed label > span { display: none; }
+  .view-tools .tool { width: 30px; }
+  .timings { gap: 6px; }
+}

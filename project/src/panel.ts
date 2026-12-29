@@ -38,9 +38,9 @@ export function updateAddress(s:Session){
 }
 
 export function details(s:Session){
-  const {info,task}=s, size=sizeLabel(info.bytes)
+  const {info,task}=s, size=info.bytes<=32000?'32 KB':sizeLabel(info.bytes)
   const kb=`<strong>${size}</strong>`
-  by('hero').innerHTML=tr(kb+' 的机器人大脑','A robot brain in '+kb)
+  by('hero').innerHTML=tr(kb+' 的模型权重','Weights in '+kb)
   document.title='Pocket LIBERO · '+by('hero').textContent
   by('params').textContent=format(info.parameters)
   by('filename').textContent=s.filename
