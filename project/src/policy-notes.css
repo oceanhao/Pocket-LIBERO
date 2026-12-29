@@ -1,0 +1,39 @@
+.policy-notes{padding:0 0 32px}
+.policy-notes h2{font-size:20px;font-weight:640;letter-spacing:-.035em}
+.policy-notes .row>button{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--muted)}
+.policy-notes button:hover,.policy-notes button:hover .inspect{color:var(--tangerine)}
+.policy-panels{display:grid;grid-template-columns:1fr .98fr 1.1fr;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:white;padding:20px 0}
+.policy-panels>div{padding:0 clamp(18px,2vw,34px);min-width:0}
+.policy-panels>div+div{border-left:1px solid var(--line)}
+.policy-panels h3,.policy-weights .inspect{display:flex;align-items:center;gap:7px;font-weight:610;font-size:14px;line-height:20px;letter-spacing:-.01em}
+.policy-panels h3 svg{color:var(--muted)}
+.policy-flow{display:grid;gap:10px;margin-top:13px}
+.policy-flow>div{display:flex;align-items:center;font-size:13px;line-height:19px;gap:10px;position:relative}
+.policy-flow>div:before{content:'';width:7px;height:7px;flex:none;border:1.5px solid #a3a9b1;box-sizing:border-box;border-radius:50%}
+.policy-flow>div:not(:last-child):after{content:'';position:absolute;top:calc(50% + 6px);left:3px;height:17px;width:1px;background:#cbd1d7}
+.policy-flow>div:last-child:before{border-color:var(--orange);background:var(--orange)}
+.policy-flow small{color:var(--muted);margin-left:auto;font:470 11.5px var(--mono)}
+.policy-weights .row>button{font:550 12px Geist,PocketSC,sans-serif;gap:3px}
+.policy-weights canvas{width:100%;height:clamp(54px,4.5vw,70px);display:block;margin:15px 0 10px;cursor:crosshair}
+.policy-weights .legend{display:flex;align-items:center;justify-content:space-between;gap:8px;font:470 11.5px var(--mono);color:var(--muted)}
+.policy-weights .legend b{color:#2770c5;font-weight:500}
+.policy-weights .legend i{color:var(--tangerine);font-style:normal}
+.policy-panels pre{font:470 clamp(11px,.86vw,13px)/1.55 var(--mono);letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+.policy-panels pre em{font-style:normal;color:#1963b6}
+.policy-panels pre b{font-weight:570;color:#cf490e}
+@media(max-width:1080px){
+  .policy-panels{grid-template-columns:1fr 1fr 1.15fr}
+  .policy-panels>div{padding-inline:14px}
+  .policy-flow>div{font-size:12px;gap:6px}.policy-flow small,.policy-weights .legend{font-size:10px}
+}
+@media(max-width:880px){
+  .policy-panels{grid-template-columns:1fr 1fr;row-gap:19px}
+  .policy-panels>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding-top:16px}
+  .policy-panels pre{font-size:12px}
+}
+@media(max-width:575px){
+  .policy-panels{grid-template-columns:1fr}
+  .policy-panels>div+div{border-left:0;border-top:1px solid var(--line);padding-top:16px}
+  .policy-notes h2{font-size:17px}.policy-notes .row>button{font-size:11px}
+  .policy-panels pre{font-size:11px}
+}

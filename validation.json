@@ -1,0 +1,732 @@
+{
+  "description": "Closed-loop browser sample, one official initial state per task. Camera RGB, proprioception and instruction with no spectator rendering. Hash over consecutive actions, 7 little-endian float32 values per step.",
+  "browser": "Chromium 151.0.7922.34 · SwiftShader",
+  "mujoco": "3.3.2",
+  "policy_sha256": "da853b1b4a1ee549cb0aa132f2585c6bea8a7c3ff68a269ac114e184b872b25b",
+  "bytes": 30485,
+  "initial": 0,
+  "successes": 37,
+  "trials": 40,
+  "tasks": [
+    {
+      "task": "10-0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "initial": 0,
+      "limit": 520,
+      "steps": 266,
+      "success": true,
+      "first_action": [
+        0.028735727071762085,
+        -0.11941954493522644,
+        -0.009010308422148228,
+        -0.0013914804439991713,
+        0.009265621192753315,
+        0.016377823427319527,
+        -1.0034176111221313
+      ],
+      "action_sha256": "88888f1c8e81ade684d9ca0ae8642dd1104d11c71cbfd0ecc3b9eeac3d1c04a8"
+    },
+    {
+      "task": "10-1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "initial": 0,
+      "limit": 520,
+      "steps": 236,
+      "success": true,
+      "first_action": [
+        0.11715253442525864,
+        -0.1030089259147644,
+        0.006330334581434727,
+        -0.0034644827246665955,
+        0.006131602451205254,
+        0.0009407505276612937,
+        -1.0258193016052246
+      ],
+      "action_sha256": "3c818626d13cea86a07162e0aa2eceb38efd5f1fe7b515e556017e2c7204355d"
+    },
+    {
+      "task": "10-2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "initial": 0,
+      "limit": 520,
+      "steps": 227,
+      "success": true,
+      "first_action": [
+        0.06083383411169052,
+        0.345178484916687,
+        0.04092337191104889,
+        0.005309323780238628,
+        0.004302375018596649,
+        0.0025893503334373236,
+        -1.0487349033355713
+      ],
+      "action_sha256": "30dce4ca7967d67f6aff82bb26b78f45d8562fceaf910a56592e9eca1c76f1f6"
+    },
+    {
+      "task": "10-3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "initial": 0,
+      "limit": 520,
+      "steps": 283,
+      "success": true,
+      "first_action": [
+        0.05212429165840149,
+        -0.0040250737220048904,
+        -0.03495713323354721,
+        0.0027271159924566746,
+        -0.002946294844150543,
+        -0.017926080152392387,
+        -0.9689821004867554
+      ],
+      "action_sha256": "62ac53e4964fbf68adb76b3d50c9f9729f9fa01827d1a25e9c4e0cdc2c64cdad"
+    },
+    {
+      "task": "10-4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "initial": 0,
+      "limit": 520,
+      "steps": 520,
+      "success": false,
+      "first_action": [
+        0.03378812223672867,
+        -0.09832288324832916,
+        0.02026670053601265,
+        -0.005369889084249735,
+        -0.001178761012852192,
+        0.010022533126175404,
+        -1.016213297843933
+      ],
+      "action_sha256": "1d4b686cc0f9899f1c37da68c91db4ac9bc4b2d3c2618dcb3e520dfe9f89daef"
+    },
+    {
+      "task": "10-5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "initial": 0,
+      "limit": 520,
+      "steps": 172,
+      "success": true,
+      "first_action": [
+        0.1820007711648941,
+        0.19516347348690033,
+        0.013335887342691422,
+        0.0036282094661146402,
+        0.0029210206121206284,
+        -0.017095375806093216,
+        -1.007127285003662
+      ],
+      "action_sha256": "0f01f8f8d1f0bae6afa344de10c52c9a314eb4c45e73e99465103af6d90fde83"
+    },
+    {
+      "task": "10-6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "initial": 0,
+      "limit": 520,
+      "steps": 520,
+      "success": false,
+      "first_action": [
+        0.04588579013943672,
+        -0.06180258095264435,
+        0.01013465691357851,
+        -0.0033029750920832157,
+        0.0061828577890992165,
+        -0.007604500278830528,
+        -1.0275959968566895
+      ],
+      "action_sha256": "621222d75d4043eb3acba25758bf807cde3f7d45fee98b158ec39952830a7e83"
+    },
+    {
+      "task": "10-7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "initial": 0,
+      "limit": 520,
+      "steps": 243,
+      "success": true,
+      "first_action": [
+        -0.004094486124813557,
+        -0.019221436232328415,
+        -0.046827442944049835,
+        0.0009034401155076921,
+        -0.01104411855340004,
+        0.01139430608600378,
+        -1.029180645942688
+      ],
+      "action_sha256": "77ae2680179e95c9f32e19f335858c938900bb916b0f9c86f4b1ab10a68c6a6a"
+    },
+    {
+      "task": "10-8",
+      "instruction": "put both moka pots on the stove",
+      "initial": 0,
+      "limit": 520,
+      "steps": 381,
+      "success": true,
+      "first_action": [
+        0.3236365020275116,
+        0.03435434773564339,
+        0.01837950199842453,
+        0.006484068464487791,
+        0.048364195972681046,
+        -0.03712179511785507,
+        -1.027820348739624
+      ],
+      "action_sha256": "8d068cb23c85c298c0f3177d3d071ed653b89ebc03e23c97ba10c57ec45faa4b"
+    },
+    {
+      "task": "10-9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "initial": 0,
+      "limit": 520,
+      "steps": 253,
+      "success": true,
+      "first_action": [
+        0.3129291832447052,
+        -0.04691189154982567,
+        -0.005386294797062874,
+        0.01793125458061695,
+        0.028826924040913582,
+        -0.04159257188439369,
+        -1.0351160764694214
+      ],
+      "action_sha256": "0cfc6e8c7bf2b298978ab7d707a47c2b159fed06026c8c095dc13e6b38910512"
+    },
+    {
+      "task": "goal-0",
+      "instruction": "open the middle drawer of the cabinet",
+      "initial": 0,
+      "limit": 300,
+      "steps": 120,
+      "success": true,
+      "first_action": [
+        0.4660937190055847,
+        -0.07382847368717194,
+        0.04045979678630829,
+        -0.058757588267326355,
+        0.07923652976751328,
+        0.09467198699712753,
+        -0.970190167427063
+      ],
+      "action_sha256": "6816c9847395fa73d18f0a7b713e88a9ea5d615f61985052c454866f0907ca65"
+    },
+    {
+      "task": "goal-1",
+      "instruction": "put the bowl on the stove",
+      "initial": 0,
+      "limit": 300,
+      "steps": 92,
+      "success": true,
+      "first_action": [
+        0.22447967529296875,
+        0.09738278388977051,
+        -0.027579423040151596,
+        -0.008905952796339989,
+        0.007262569852173328,
+        -8.071767297224142e-06,
+        -1.017297387123108
+      ],
+      "action_sha256": "2050b1bd73621507132364f9a3ace9a3fbace5fe212038e81bb6c0e908d843c8"
+    },
+    {
+      "task": "goal-2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "initial": 0,
+      "limit": 300,
+      "steps": 86,
+      "success": true,
+      "first_action": [
+        0.24891673028469086,
+        -0.11925967037677765,
+        0.020571943372488022,
+        -0.00038367731031030416,
+        0.1388748288154602,
+        0.01764880307018757,
+        -0.9558790922164917
+      ],
+      "action_sha256": "98a27e40f5f8151bd010fa97329b4027c9cae6ad95a0bd7b0e62e604466ab694"
+    },
+    {
+      "task": "goal-3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "initial": 0,
+      "limit": 300,
+      "steps": 192,
+      "success": true,
+      "first_action": [
+        0.5353457927703857,
+        -0.07071287930011749,
+        0.14103566110134125,
+        0.008298582397401333,
+        0.010116166435182095,
+        0.007815219461917877,
+        -1.0143579244613647
+      ],
+      "action_sha256": "c1e3e79cf02d383d783af5a23b410e3bd83103db4a9222833d9fc258aae70313"
+    },
+    {
+      "task": "goal-4",
+      "instruction": "put the bowl on top of the cabinet",
+      "initial": 0,
+      "limit": 300,
+      "steps": 89,
+      "success": true,
+      "first_action": [
+        0.3332395553588867,
+        0.12183685600757599,
+        -0.017619242891669273,
+        -0.0008557086694054306,
+        0.00627419538795948,
+        -0.005543223116546869,
+        -1.0116406679153442
+      ],
+      "action_sha256": "cba5251bdd6da1d85cbaf838e9ce2081065f44bd1b54d955666afa9dadbb87a5"
+    },
+    {
+      "task": "goal-5",
+      "instruction": "push the plate to the front of the stove",
+      "initial": 0,
+      "limit": 300,
+      "steps": 123,
+      "success": true,
+      "first_action": [
+        0.6727175116539001,
+        0.02252507209777832,
+        -0.09655912220478058,
+        -0.013827111572027206,
+        0.010360191576182842,
+        0.020817818120121956,
+        -0.9938961267471313
+      ],
+      "action_sha256": "fecf976a510692fd3ee10140f55dcca8fde962947fe7e350e7cafd4a1d5188a6"
+    },
+    {
+      "task": "goal-6",
+      "instruction": "put the cream cheese in the bowl",
+      "initial": 0,
+      "limit": 300,
+      "steps": 300,
+      "success": false,
+      "first_action": [
+        0.371906578540802,
+        0.32525238394737244,
+        0.02389369159936905,
+        0.004284774884581566,
+        0.010270094498991966,
+        -0.0037420853041112423,
+        -1.0178755521774292
+      ],
+      "action_sha256": "e73b5216d1a5d3afe6267587d7e78ff3f45064971bdd26f1df3af78d30609e75"
+    },
+    {
+      "task": "goal-7",
+      "instruction": "turn on the stove",
+      "initial": 0,
+      "limit": 300,
+      "steps": 75,
+      "success": true,
+      "first_action": [
+        -0.013917472213506699,
+        0.24114562571048737,
+        -0.007336428388953209,
+        0.008201949298381805,
+        0.023237448185682297,
+        -0.0059680878184735775,
+        -0.9990079402923584
+      ],
+      "action_sha256": "bef468b51c76a3bfdfc1a36b13019150e596c536809975bce9b17e74e4de12a0"
+    },
+    {
+      "task": "goal-8",
+      "instruction": "put the bowl on the plate",
+      "initial": 0,
+      "limit": 300,
+      "steps": 75,
+      "success": true,
+      "first_action": [
+        0.5276872515678406,
+        0.14731061458587646,
+        0.06334850937128067,
+        -0.004503760486841202,
+        0.01499711349606514,
+        0.0031068685930222273,
+        -1.0248130559921265
+      ],
+      "action_sha256": "302fe355715ab2280c906fbbbce5ac4a52692e5e7a83788c24b5f32f17edee67"
+    },
+    {
+      "task": "goal-9",
+      "instruction": "put the wine bottle on the rack",
+      "initial": 0,
+      "limit": 300,
+      "steps": 139,
+      "success": true,
+      "first_action": [
+        0.2860565781593323,
+        -0.08925703167915344,
+        -0.015520867891609669,
+        -0.06532884389162064,
+        0.07088145613670349,
+        0.07873016595840454,
+        -0.9621450901031494
+      ],
+      "action_sha256": "77cf7a0e4050ec487a31c386ef7aafe10f3cd09d445f979cd71bcbd42635e334"
+    },
+    {
+      "task": "object-0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 129,
+      "success": true,
+      "first_action": [
+        0.09923085570335388,
+        -0.21455375850200653,
+        0.027851484715938568,
+        -0.009520404040813446,
+        0.017825596034526825,
+        -0.0035540421959012747,
+        -1.0156744718551636
+      ],
+      "action_sha256": "2e633342d820a97c86b39a1fb0133f6afcd4e7b7f93cdacbc92c7d55d46096af"
+    },
+    {
+      "task": "object-1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 125,
+      "success": true,
+      "first_action": [
+        0.2645058035850525,
+        -0.07107081264257431,
+        -0.002165115438401699,
+        5.3517509513767436e-05,
+        0.009737818501889706,
+        -0.014623915776610374,
+        -1.0240782499313354
+      ],
+      "action_sha256": "fc8e7127d9b71954c554cf7ffd316dda0438953a1c3691410a7a9f5a26fec38f"
+    },
+    {
+      "task": "object-2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 122,
+      "success": true,
+      "first_action": [
+        0.17682747542858124,
+        -0.07734925299882889,
+        0.0002465536817908287,
+        -0.002573662903159857,
+        0.016184577718377113,
+        0.0038533282931894064,
+        -1.0151829719543457
+      ],
+      "action_sha256": "90d96742bddcd596cc5916a910bdef85bb7c7eb200eb23b9acc98e9ce3dba72d"
+    },
+    {
+      "task": "object-3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 128,
+      "success": true,
+      "first_action": [
+        0.06483689695596695,
+        -0.05532433092594147,
+        -0.008347677066922188,
+        0.0012407086323946714,
+        -0.0068183597177267075,
+        0.0053032441064715385,
+        -1.0024590492248535
+      ],
+      "action_sha256": "1b7927637fa8b9f0c2d648bf48bcac14ce79ca9977d8d40155c9250ea50d409d"
+    },
+    {
+      "task": "object-4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 144,
+      "success": true,
+      "first_action": [
+        0.12540432810783386,
+        -0.2031000852584839,
+        0.031178779900074005,
+        -0.004264346323907375,
+        0.030768239870667458,
+        -0.00589993828907609,
+        -1.0180957317352295
+      ],
+      "action_sha256": "d03d38e14a9b9ca1659636c63dfaebbed8b4fe3962ab37304af82abab878dc28"
+    },
+    {
+      "task": "object-5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 126,
+      "success": true,
+      "first_action": [
+        0.18795567750930786,
+        -0.0072386255487799644,
+        -0.007200292311608791,
+        -0.0023724515922367573,
+        0.007290780544281006,
+        -0.019073739647865295,
+        -1.017749547958374
+      ],
+      "action_sha256": "9708255cc3c0d20f8bd89cd9056f201c267d1e68c21db874901d0c987b53893b"
+    },
+    {
+      "task": "object-6",
+      "instruction": "pick up the butter and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 146,
+      "success": true,
+      "first_action": [
+        0.15734225511550903,
+        -0.20936915278434753,
+        0.03653299808502197,
+        -0.004684054292738438,
+        0.028576137498021126,
+        -0.008422237820923328,
+        -1.0159828662872314
+      ],
+      "action_sha256": "8b06ba66df175d03380231f996bccfa7fe6811a820e9425e8e427d4182f72f3b"
+    },
+    {
+      "task": "object-7",
+      "instruction": "pick up the milk and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 129,
+      "success": true,
+      "first_action": [
+        0.14105257391929626,
+        -0.27336356043815613,
+        0.02350544184446335,
+        -0.007874062284827232,
+        0.03564244508743286,
+        -0.00703158974647522,
+        -1.012601375579834
+      ],
+      "action_sha256": "1f4ba487a3751fc5420c0535fbce26e85233251c228ee115aad84612a9ffc48b"
+    },
+    {
+      "task": "object-8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 147,
+      "success": true,
+      "first_action": [
+        0.09719567745923996,
+        -0.23237305879592896,
+        0.041134439408779144,
+        -0.008834537118673325,
+        0.02785089612007141,
+        -0.013677334412932396,
+        -1.0170061588287354
+      ],
+      "action_sha256": "0a4091f32759f728c4ecca874351b531858d005e1d780d52b9e70a5fc896705a"
+    },
+    {
+      "task": "object-9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "initial": 0,
+      "limit": 280,
+      "steps": 120,
+      "success": true,
+      "first_action": [
+        0.28822579979896545,
+        -0.13028529286384583,
+        0.0047463783994317055,
+        -0.004441300872713327,
+        0.017989905551075935,
+        0.0068349349312484264,
+        -1.008989930152893
+      ],
+      "action_sha256": "36b89e713ffdb26e20841bebb1513a0f2a641baad3b5309ff2b009dad31d9146"
+    },
+    {
+      "task": "spatial-0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 77,
+      "success": true,
+      "first_action": [
+        0.5067552328109741,
+        0.30906614661216736,
+        0.09629842638969421,
+        -0.002331353258341551,
+        0.00599732156842947,
+        0.005462702829390764,
+        -1.0246211290359497
+      ],
+      "action_sha256": "e58520bc354a4fb0a1e030031ada2073b198448acfa9bc39bb021477ee6f4d6d"
+    },
+    {
+      "task": "spatial-1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 100,
+      "success": true,
+      "first_action": [
+        0.058709174394607544,
+        0.7065385580062866,
+        0.025023724883794785,
+        0.0059929401613771915,
+        -0.04656774550676346,
+        0.003462347434833646,
+        -0.9855026006698608
+      ],
+      "action_sha256": "9c08614518a7445ec665324e68e5455b19f759736cb23c95860539fff501abdf"
+    },
+    {
+      "task": "spatial-2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 94,
+      "success": true,
+      "first_action": [
+        0.44077715277671814,
+        0.22285890579223633,
+        0.04696200042963028,
+        -0.010818690992891788,
+        -0.0006366446614265442,
+        -0.0026692175306379795,
+        -1.036291480064392
+      ],
+      "action_sha256": "1db39597a725dbbba61ca258efe8c540abb9c2c87601bc92cecf08960ece149e"
+    },
+    {
+      "task": "spatial-3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 86,
+      "success": true,
+      "first_action": [
+        0.48724237084388733,
+        0.24766764044761658,
+        0.026067480444908142,
+        -0.017521055415272713,
+        -0.01458602026104927,
+        0.0031542866490781307,
+        -0.9886379241943359
+      ],
+      "action_sha256": "ee9d9b8625662bb353fbe6bd048caadcd28b4d0232c3d433c5127f98442cd125"
+    },
+    {
+      "task": "spatial-4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 126,
+      "success": true,
+      "first_action": [
+        0.48390740156173706,
+        -0.07485493272542953,
+        0.26080042123794556,
+        -0.0033599776215851307,
+        0.023523135110735893,
+        0.004947408568114042,
+        -1.01487135887146
+      ],
+      "action_sha256": "867b931cfcad1662dfa7d344899374b0bffa025e20a6ced565223ba2be874c34"
+    },
+    {
+      "task": "spatial-5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 89,
+      "success": true,
+      "first_action": [
+        0.24183715879917145,
+        0.2953811287879944,
+        0.059478528797626495,
+        0.0025007883086800575,
+        0.023164860904216766,
+        -0.008049543015658855,
+        -0.9738816022872925
+      ],
+      "action_sha256": "1ca64d9b8284fd0ad68093dc180ccb28a63ac09b0c2eb65b1a16cf17109e13a2"
+    },
+    {
+      "task": "spatial-6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 107,
+      "success": true,
+      "first_action": [
+        0.5338931083679199,
+        0.02388356253504753,
+        -0.007577924989163876,
+        -0.005828490946441889,
+        -0.011577386409044266,
+        0.011758001521229744,
+        -1.01499342918396
+      ],
+      "action_sha256": "59229e25717f45b12a50c0874ba413ca576caa5eba0677c040c71e223cdb789e"
+    },
+    {
+      "task": "spatial-7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 109,
+      "success": true,
+      "first_action": [
+        0.09174680709838867,
+        -0.5618128180503845,
+        -0.024723848327994347,
+        -0.007414179854094982,
+        0.01223765965551138,
+        -0.012050105258822441,
+        -1.0349243879318237
+      ],
+      "action_sha256": "edcda5546afe35217036de73b119bb46cf72772649a01faa4a84a597d210f21a"
+    },
+    {
+      "task": "spatial-8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 98,
+      "success": true,
+      "first_action": [
+        0.39894363284111023,
+        0.4122593104839325,
+        0.04894450306892395,
+        0.008698439225554466,
+        -0.03246312215924263,
+        0.0015740077942609787,
+        -0.9906256198883057
+      ],
+      "action_sha256": "adb85273762927b4f200e3cec7af0376af02b309573fda6e9caa3e2369f987d8"
+    },
+    {
+      "task": "spatial-9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "initial": 0,
+      "limit": 280,
+      "steps": 116,
+      "success": true,
+      "first_action": [
+        0.3944146931171417,
+        -0.20562903583049774,
+        0.4332031309604645,
+        -0.006960280239582062,
+        -0.01873728632926941,
+        -0.0020555078517645597,
+        -1.0268734693527222
+      ],
+      "action_sha256": "426691868a4ac02f6314f2e2b55bd1df6f725a5a6a0af1df0e8ac0830f69061d"
+    }
+  ]
+}
