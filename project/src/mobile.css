@@ -81,3 +81,42 @@
   .view-tools .tool { width: 30px; }
   .timings { gap: 6px; }
 }
+
+
+/* Mobile interaction priority: the page scrolls until the user opts into 3D drag. */
+#mobileCameras[hidden], #mobileOrbitToggle[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .nav { min-height: 58px; padding-block: 7px; }
+  .headline { padding: 12px 0 14px; }
+  .stats { margin-top: 10px; }
+  .player .controls { order: -3; grid-template-columns: minmax(0,1fr) 40px 40px 42px minmax(58px,auto); grid-template-areas: "play play play play play" "count reset step history speed"; gap: 6px; padding: 9px; border-top: 0; border-bottom: 1px solid var(--line); }
+  .player .controls #play { height: 49px; width: 100%; background: var(--orange); color: white; font-size: 17px; font-weight: 670; letter-spacing: -.015em; }
+  .player .controls #play:hover:not(:disabled) { background: var(--tangerine); }
+  .player .controls #play svg { display: block; width: 19px; height: 19px; }
+  .player .controls .tool { width: 100%; height: 40px; }
+  .player .controls .speed { height: 40px; }
+  .player .controls .step-stats { margin: 0; font-size: 11px; }
+  .player:not(.full):not(:fullscreen) #screen { order: -2; height: clamp(220px,62vw,320px); min-height: 0; flex: none; aspect-ratio: auto; }
+  #mobileCameras { order: -1; padding: 9px 10px 10px; background: white; border-top: 1px solid var(--line); flex: none; }
+  #mobileCameras .sensors { min-width: 0; padding: 0; border: 0; }
+  #mobileCameras .sensors h3 { font-size: 14px; }
+  #mobileCameras .views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 7px; }
+  #mobileCameras .cam { width: 100%; height: clamp(104px,31vw,142px); aspect-ratio: auto; border-radius: 10px; }
+  #mobileCameras .cam canvas { width: 100%; height: 100%; object-fit: contain; }
+  .player:fullscreen #mobileCameras, .player.full #mobileCameras { display: none !important; }
+  #fullCam { touch-action: pan-y pinch-zoom; }
+  #lightTrack { inset: 67px 29px 43px; }
+  #lightHandle span { display: none; }
+  #mobileOrbitToggle { position: absolute; bottom: 9px; right: 9px; z-index: 2; border: 1px solid #d9dde0; background: #ffffffee; color: #27313a; border-radius: 9px; padding: 0 11px; min-height: 40px; font-size: 12px; font-weight: 620; box-shadow: 0 2px 6px #17202a14; touch-action: manipulation; }
+  #mobileOrbitToggle[aria-pressed=true] { background: #202427; color: white; border-color: #202427; }
+  #screen:has(#mobileOrbitToggle:not([hidden])) #feedback { bottom: 55px; }
+  #screen[data-mobile-orbit=scroll] #world { touch-action: pan-y pinch-zoom !important; cursor: default; }
+  #screen[data-mobile-orbit=rotate] #world { touch-action: none !important; cursor: grab; }
+}
+
+/* The researcher's homepage stays visible next to the model selector on every screen. */
+.personal-home { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--tangerine); background: #fff1e9; border: 1px solid #ffdfcf; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 640; text-decoration: none; white-space: nowrap; }
+.personal-home:hover { background: #ffe3d4; }
+@media (max-width: 620px) {
+  .personal-home { padding: 7px 9px; }
+}

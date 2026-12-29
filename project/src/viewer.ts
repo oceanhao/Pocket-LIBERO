@@ -3,6 +3,7 @@ import {Assembly} from './geometry.ts'
 import {Sensors} from './sensors.ts'
 import {Studio} from './studio.ts'
 import {by} from './layout.ts'
+import {tr} from './locale.ts'
 import type {Atlas,Prediction} from './engine.ts'
 import {daylight,type Frame,type Lighting} from './types.ts'
 
@@ -45,6 +46,15 @@ export class Viewer{
   private requested=0
   private frames=0
   private prevDrag=false
+  private phoneLayout=matchMedia('(max-width: 620px)')
+  private touchPhone=matchMedia('(max-width: 620px) and (pointer: coarse)')
+  private touchOrbit=false
+  private placing=false
+  private onMobileMode=()=>{
+    this.layoutCameras()
+    this.syncTouchOrbit()
+    this.resize()
+  }
   private onMotion=()=>{
     this.dirty=true
     if(!this.requested)this.requested=requestAnimationFrame(this.draw)
@@ -68,6 +78,8 @@ export class Viewer{
       by('orbitTip').hidden=true
     })
     this.resizeObserver=new ResizeObserver(()=>this.resize())
+    this.phoneLayout.addEventListener('change',this.onMobileMode)
+    this.touchPhone.addEventListener('change',this.onMobileMode)
     this.bind()
   }
 
@@ -78,10 +90,47 @@ export class Viewer{
       this.gl.domElement.setAttribute('aria-label',world.getAttribute('aria-label')!)
       world.replaceWith(this.gl.domElement)
     }
+    this.layoutCameras()
     this.resizeObserver.disconnect()
     this.resizeObserver.observe(by('screen'))
     this.resize()
     this.viewLabels()
+  }
+  private layoutCameras(){
+    const slot=by('mobileCameras'), observations=by('observations')
+    const cameras=document.querySelector<HTMLElement>('section.sensors')
+    if(!cameras)return
+    if(this.phoneLayout.matches){
+      if(cameras.parentElement!==slot)slot.append(cameras)
+      slot.hidden=false
+    }else{
+      if(cameras.parentElement!==observations)observations.insertBefore(cameras,observations.querySelector('.signals'))
+      slot.hidden=true
+    }
+  }
+  private syncTouchOrbit(){
+    const phone=this.touchPhone.matches, firstPerson=this.view.startsWith('cam')
+    const rotate=!phone||this.touchOrbit
+    this.studio.controls.enabled=!firstPerson&&!this.placing&&rotate
+    const screen=by('screen'),button=by<HTMLButtonElement>('mobileOrbitToggle')
+    if(phone)screen.dataset.mobileOrbit=rotate&&!this.placing?'rotate':'scroll'
+    else delete screen.dataset.mobileOrbit
+    button.hidden=!phone||firstPerson||this.placing
+    button.setAttribute('aria-pressed',String(phone&&rotate))
+    button.textContent=rotate?tr('完成 · 滑动网页','Done · scroll page'):tr('旋转 3D','Rotate 3D')
+    button.title=rotate?tr('退出三维拖动，恢复网页滚动','Exit 3D rotation and scroll the page'):tr('启用三维拖动，默认滑动网页','Enable 3D rotation; page scroll is the default')
+    button.setAttribute('aria-label',button.title)
+    if(phone)canvas('world').setAttribute('aria-label',rotate?tr('三维旋转已启用','3D rotation enabled'):tr('滑动滚动网页，点旋转 3D 可交互','Swipe to scroll the page; tap Rotate 3D to interact'))
+    else canvas('world').setAttribute('aria-label',tr('三维视图，拖动旋转，滚轮缩放','3D view. Drag to rotate and scroll to zoom.'))
+  }
+  toggleTouchOrbit(){
+    if(!this.touchPhone.matches||this.view.startsWith('cam')||this.placing)return
+    this.touchOrbit=!this.touchOrbit
+    this.syncTouchOrbit()
+  }
+  setPlacement(active:boolean){
+    this.placing=active
+    this.syncTouchOrbit()
   }
   resize(){
     const screen=by('screen')
@@ -105,6 +154,7 @@ export class Viewer{
   }
   switchView(view:View){
     this.view=view
+    if(view.startsWith('cam'))this.touchOrbit=false
     if(view==='orbit'||view==='focus')this.studio.home(view==='focus')
     this.viewLabels()
     this.paintImages()
@@ -115,7 +165,7 @@ export class Viewer{
     canvas('world').style.visibility=firstPerson?'hidden':'visible'
     by('fullCam').hidden=by('camBack').hidden=!firstPerson
     by('orbitTip').hidden=firstPerson||this.prevDrag||this.view==='focus'
-    this.studio.controls.enabled=!firstPerson
+    this.syncTouchOrbit()
     for(const type of ['orbit','focus','cam-0','cam-1']){
       const b=document.querySelector<HTMLElement>(`[data-do="${type}"]`)!
       b.setAttribute('aria-pressed',String(this.view===type))
@@ -167,6 +217,8 @@ export class Viewer{
   }
   dispose(){
     cancelAnimationFrame(this.requested)
+    this.phoneLayout.removeEventListener('change',this.onMobileMode)
+    this.touchPhone.removeEventListener('change',this.onMobileMode)
     this.resizeObserver.disconnect()
     this.studio.dispose();this.sensors?.dispose()
     this.assembly?.dispose()

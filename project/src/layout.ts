@@ -50,6 +50,7 @@ export function buildLayout(){
             <button id="policyLibero" data-do="policy-libero" title="${tr('原版 LIBERO 实测 92.55% · 同种子重置','92.55% in LIBERO · reset same seed')}">${tr('LIBERO 基准','LIBERO')}</button>
           </div>
           <button id="fileInfo" data-do="model" class="file-info"><span id="filename"></span><span id="fileSize" class="mono"></span>${icon('ChevronDown',15)}</button>
+          <a class="personal-home" href="https://fayo.ai/" target="_blank" rel="noopener noreferrer" title="${tr('访问作者主页','Visit author homepage')}">fayo.ai ${icon('ArrowUpRight',14)}</a>
         </div>
       </div>
       <div class="stats">
@@ -80,12 +81,14 @@ export function buildLayout(){
           </div>
           <button id="camBack" data-do="orbit" hidden class="btn outline">${icon('ArrowLeft',16)}${tr('返回三维视角','Back to 3D')}</button>
           <div id="orbitTip">${icon('Mouse',15)}${tr('拖动旋转 · 滚轮缩放','Drag to rotate · Scroll to zoom')}</div>
+          <button id="mobileOrbitToggle" data-do="mobile-orbit" type="button" aria-pressed="false" hidden></button>
           <span id="camName" hidden></span>
           <div id="finish" hidden></div>
           <button data-do="place" id="placeTip" hidden></button>
           <button id="feedback" data-do="impact" hidden></button>
           <div id="loading"><div class="load-mark">${icon('LoaderCircle',24)}<span id="loadLabel">${tr('正在载入仿真','Loading simulator')}</span></div></div>
         </div>
+        <div id="mobileCameras" hidden></div>
         ${sceneTools()}
         <div class="telemetry" id="telemetry" role="group" aria-label="${tr('本机计算耗时','Local timings')}">
           <div class="badge" id="status" aria-live="polite"></div>

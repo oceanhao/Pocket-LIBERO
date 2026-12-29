@@ -152,6 +152,7 @@ async function action(name:string,key?:string){
       s.viewer.switchView(name===s.viewer.view&&name!=='orbit'?'orbit':name)
       s.onchange();return
     case 'camera-home':s.viewer.switchView('orbit');s.onchange();return
+    case 'mobile-orbit':s.viewer.toggleTouchOrbit();return
     case 'points':s.viewer.marks=!s.viewer.marks;s.viewer.paintImages();return
     case 'fullscreen':return fullscreen()
     case 'copy':return copy(s)

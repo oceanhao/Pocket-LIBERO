@@ -65,7 +65,7 @@ export class SceneControls {
       const shape=propName(this.kind).toLowerCase()
       by('placeTip').textContent=tr(`点击桌面投放${shape} · 取消 ×`,`Tap to drop a ${shape} · Cancel ×`)
     }
-    this.s.viewer.studio.controls.enabled=!active&&!this.s.viewer.view.startsWith('cam')
+    this.s.viewer.setPlacement(active)
     by('sceneTools').querySelectorAll<HTMLButtonElement>('.scene-drop').forEach((button,i)=>{
       button.title=dropHint(i,active)
       button.setAttribute('aria-label',button.title)

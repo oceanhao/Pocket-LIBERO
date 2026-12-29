@@ -28,11 +28,17 @@ try:
             expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
             expect(page.locator("#hero")).to_have_text("Weights in 32 KB")
             expect(page.locator("footer a[href='https://fayo.ai/']")).to_be_visible()
+            expect(page.locator(".personal-home[href='https://fayo.ai/']")).to_be_visible()
             data = page.evaluate("""() => ({
               width: innerWidth, scroll: document.documentElement.scrollWidth,
               screen: document.querySelector('#screen').getBoundingClientRect().toJSON(),
               obs: document.querySelector('#observations').getBoundingClientRect().toJSON(),
               controls: getComputedStyle(document.querySelector('.controls')).display,
+              play: document.querySelector('#play').getBoundingClientRect().toJSON(),
+              camera: document.querySelector('.sensors').getBoundingClientRect().toJSON(),
+              sceneTools: document.querySelector('#sceneTools').getBoundingClientRect().toJSON(),
+              cameraParent: document.querySelector('.sensors').parentElement.id,
+              touch: getComputedStyle(document.querySelector('#world')).touchAction,
               controlRects: [...document.querySelectorAll('.controls button, .controls select')]
                 .filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect().toJSON())
             })""")
@@ -42,10 +48,35 @@ try:
             if mobile:
                 assert data["obs"]["top"] >= data["screen"]["bottom"], data
                 assert data["controls"] == "grid", data
-                assert data["screen"]["height"] >= 300, data
+                assert data["screen"]["height"] >= 220, data
+                assert data["play"]["bottom"] <= data["screen"]["top"], data
+                assert data["play"]["width"] >= data["screen"]["width"] * .85, data
+                assert data["cameraParent"] == "mobileCameras", data
+                assert data["screen"]["bottom"] <= data["camera"]["top"] < data["sceneTools"]["top"], data
+                assert data["camera"]["bottom"] <= height + 10, data
+                assert "pan-y" in data["touch"], data
+                # Test the actual touch gesture in Chromium, not a programmatic scroll.
+                cdp = context.new_cdp_session(page)
+                box = page.locator("#world").bounding_box()
+                x = box["x"] + box["width"] * .5
+                y = min(box["y"] + box["height"] * .78, height - 10)
+                start = page.evaluate("scrollY")
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+                for n in range(1,7):
+                    cdp.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":x,"y":y-n*18}]})
+                cdp.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+                page.wait_for_function("(before) => scrollY > before + 20", arg=start, timeout=5000)
+                page.locator("#mobileOrbitToggle").click()
+                expect(page.locator("#mobileOrbitToggle")).to_have_attribute("aria-pressed","true")
+                assert page.locator("#world").evaluate("s => getComputedStyle(s).touchAction") == "none"
+                page.locator("#mobileOrbitToggle").click()
+                expect(page.locator("#mobileOrbitToggle")).to_have_attribute("aria-pressed","false")
+                assert "pan-y" in page.locator("#world").evaluate("s => getComputedStyle(s).touchAction")
             else:
                 assert data["controls"] == "flex", data
                 assert data["obs"]["left"] >= data["screen"]["right"], data
+                assert data["cameraParent"] == "observations", data
+                expect(page.locator("#mobileOrbitToggle")).to_be_hidden()
             page.locator("#play").click()
             expect(page.locator("#count b")).not_to_have_text("0", timeout=30000)
             print(f"{width}x{height}: viewport, layout, controls, homepage link, live inference PASS")
