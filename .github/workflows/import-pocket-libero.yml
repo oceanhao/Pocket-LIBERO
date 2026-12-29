@@ -1,0 +1,39 @@
+name: Import verified Pocket LIBERO archive
+on:
+  push:
+    paths:
+      - '.github/workflows/import-pocket-libero.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack the exact source archive
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, stat, subprocess, zipfile
+          archive = pathlib.Path("Pocket-LIBERO.zip")
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "c331caf419df7a92007c1fd26179d5249546651df3c6261e635a175d590a8b21", "Archive checksum mismatch"
+          with zipfile.ZipFile(archive) as z:
+              entries = [i for i in z.infolist() if not i.is_dir()]
+              assert len(entries) == 589
+              for i in entries:
+                  p = pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not set(p.parts) & {".git", ".github"}
+                  assert not stat.S_ISLNK(i.external_attr >> 16)
+              z.extractall(".")
+              for i in entries:
+                  assert pathlib.Path(i.filename).read_bytes() == z.read(i)
+              subprocess.run(["git", "add", "-f", "--"] + [i.filename for i in entries], check=True)
+          PY
+          git rm -- Pocket-LIBERO.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish complete Pocket LIBERO source and static site"
+          git push origin HEAD:main
