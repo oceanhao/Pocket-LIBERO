@@ -1,4 +1,5 @@
 """Browser smoke test for the published static Pages bundle at phone and desktop sizes."""
+import os
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -15,11 +16,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
 root = Path(__file__).resolve().parents[2]
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(root)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{server.server_port}/?task=object-0&seed=123&lang=en"
+url = f"http://127.0.0.1:{server.server_port}/?seed=0&lang=en"
 
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         for width, height, mobile in [(360, 800, True), (390, 844, True), (1280, 900, False)]:
             context = browser.new_context(viewport={"width": width, "height": height},
                                           is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
@@ -27,6 +28,10 @@ try:
             page.goto(url)
             expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
             expect(page.locator("#hero")).to_have_text("Weights in 32 KB")
+            expect(page.locator("#taskTitle")).to_have_text("Pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate.")
+            assert "task=spatial-4" in page.url
+            expect(page.locator(".repo-link[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
+            expect(page.locator("footer a[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://fayo.ai/']")).to_be_visible()
             expect(page.locator(".personal-home[href='https://fayo.ai/']")).to_be_visible()
             data = page.evaluate("""() => ({
@@ -104,6 +109,11 @@ try:
                 assert data["obs"]["left"] >= data["screen"]["right"], data
                 assert data["cameraParent"] == "observations", data
                 expect(page.locator("#mobileOrbitToggle")).to_be_hidden()
+            if not mobile:
+                # Explicit task URLs must override the default drawer demo.
+                page.goto(url + "&task=object-0")
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                assert "task=object-0" in page.url
             page.locator("#play").click()
             expect(page.locator("#count b")).not_to_have_text("0", timeout=30000)
             print(f"{width}x{height}: viewport, layout, controls, homepage link, live inference PASS")

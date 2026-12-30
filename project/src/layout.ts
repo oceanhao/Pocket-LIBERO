@@ -50,6 +50,7 @@ export function buildLayout(){
             <button id="policyLibero" data-do="policy-libero" title="${tr('原版 LIBERO 实测 92.55% · 同种子重置','92.55% in LIBERO · reset same seed')}">${tr('LIBERO 基准','LIBERO')}</button>
           </div>
           <button id="fileInfo" data-do="model" class="file-info"><span id="filename"></span><span id="fileSize" class="mono"></span>${icon('ChevronDown',15)}</button>
+          <a class="repo-link" href="https://github.com/oceanhao/Pocket-LIBERO" target="_blank" rel="noopener noreferrer" title="${tr('查看源代码','View source code')}">${icon('Github',14)} GitHub ${icon('ArrowUpRight',12)}</a>
           <a class="personal-home" href="https://fayo.ai/" target="_blank" rel="noopener noreferrer" title="${tr('访问作者主页','Visit author homepage')}">fayo.ai ${icon('ArrowUpRight',14)}</a>
         </div>
       </div>
@@ -126,7 +127,7 @@ export function buildLayout(){
           </div>
           <button data-do="tasks" class="instruction"><h2 id="taskTitle"></h2><span id="original" lang="en"></span></button>
           <button id="editCard" class="editor-teaser" data-do="edit" aria-label="${tr('编辑权重','Edit weights')}">
-            <span class="row"><strong>${icon('Braces',16)}${tr('模型权重','Model weights')}</strong><span id="editHint"></span></span>
+            <span class="row weight-window"><strong>${icon('Braces',16)}${tr('模型权重','Model weights')}</strong><span id="editHint"></span></span>
             <span class="teaser-grid" id="coefficients" aria-hidden="true"></span>
           </button>
         </section>
@@ -157,7 +158,7 @@ export function buildLayout(){
     </section>
     <section id="policyNotes" class="policy-notes" aria-labelledby="insideTitle" hidden></section>
   </main>
-  <footer class="shell"><span>Pocket LIBERO <i>·</i> MuJoCo 3.3.2 <i>·</i> WebAssembly <i>·</i> <a href="https://fayo.ai/" target="_blank" rel="noopener noreferrer">fayo.ai ↗</a></span>
+  <footer class="shell"><span>Pocket LIBERO <i>·</i> MuJoCo 3.3.2 <i>·</i> WebAssembly <i>·</i> <a href="https://fayo.ai/" target="_blank" rel="noopener noreferrer">fayo.ai ↗</a> <i>·</i> <a href="https://github.com/oceanhao/Pocket-LIBERO" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
     <div><button data-do="licenses">${tr('开源许可','Licenses')}</button><button data-do="about">${tr('使用说明','How it works')}</button></div></footer>`
   by('drop').innerHTML=`<div>${icon('FileUp',34)}${tr('松开以加载本地 .bin 权重','Drop a local .bin file')}</div>`
   const n=['X','Y','Z','Rx','Ry','Rz',tr('夹爪','Grip')]
