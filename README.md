@@ -6,9 +6,9 @@ Each built-in policy fits in **under 32 KB**. At every step, the policy sees two
 
 ## Demo video
 
-[![Pocket LIBERO promotional video](media/pocket-libero-poster.jpg)](media/Pocket-LIBERO.mp4)
+[![Pocket LIBERO promotional video](media/pocket-libero-poster.jpg)](https://pocketlibero.fayo.ai/media/Pocket-LIBERO.mp4)
 
-[▶ Watch the 24-second video (1080p)](media/Pocket-LIBERO.mp4) · [Try the interactive demo](https://pocketlibero.fayo.ai/)
+[▶ Watch the 24-second video (1080p)](https://pocketlibero.fayo.ai/media/Pocket-LIBERO.mp4) · [Download original MP4 from GitHub](media/Pocket-LIBERO.mp4) · [Try the interactive demo](https://pocketlibero.fayo.ai/)
 
 ## Publish on GitHub Pages
 
