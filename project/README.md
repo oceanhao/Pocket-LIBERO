@@ -26,10 +26,10 @@ Scroll to **Inside the policy** under the task cards to see the active network, 
 
 Switch between **Web** and **LIBERO** under the title. Switching keeps the task and seed and resets lighting and props.
 
-- **Web** loads the uploaded [libero_web_heat025.bin](public/libero_web_heat025.bin), with 49,591 parameters in 30,582 bytes (SHA-256: `e39b1d16c45a04f07337331c8b35c65bc0ab2fc0b9e06262608dce2298327c7d`). The previous Web checkpoint's benchmark does not apply to this model.
+- **Web** loads the uploaded [libero_web_mixed_teacher.bin](public/libero_web_mixed_teacher.bin), with 49,591 parameters in 30,623 bytes (SHA-256: `6a9b0d594b69ab3f6a4f3f8c7608eb32cd6b18ece7d9096ce48572d901323891`). Independent Web generalization evaluation: **89.69%** (287/320) under default lighting and **71.56%** (1,145/1,600) across five interference categories. These reported results use a different evaluation protocol from the native Python LIBERO benchmark.
 - **LIBERO** loads the [reference policy](public/libero_native_64_time.bin). Its **92.55%** result (1,851/2,000) applies only to the original Python evaluation under standard conditions. The separate [browser sample](public/validation.json) covers one official start per task.
 
-Lighting, occlusion and collisions can change outcomes. The demo scores disturbed runs separately for each policy. Select the score for evaluation details. The new Web checkpoint has no published paired browser evaluation yet, so its score starts with this session's runs. The frozen LIBERO reference and its existing evaluation remain unchanged.
+Lighting, occlusion and collisions can change outcomes. The demo scores disturbed runs separately for each policy. Select the score for evaluation details. The independent Web results above are not the previous paired browser evaluation; the Web score on the interactive page starts with this session's runs. The frozen LIBERO reference and its existing evaluation remain unchanged.
 
 The editor works on the tensor selected in the dropdown. **Zero** clears that tensor. Other tensors stay active. Use **Load weights** or drop a compatible `L100v1` file (`.bin`, up to 256 KiB) onto the page. The [reader](src/weights.ts) and [policy adapter](src/policy-adapter.ts) check integrity, layout and all 40 instructions. Your weights stay local. Shared links preserve the task, seed and built-in selection. Download a trace for interventions and actions.
 

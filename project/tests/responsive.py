@@ -1,6 +1,7 @@
 """Browser smoke test for the published static Pages bundle at phone and desktop sizes."""
 import os
 import json
+from base64 import b64decode
 from hashlib import sha256
 import threading
 from functools import partial
@@ -17,7 +18,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 root = Path(__file__).resolve().parents[2]
 manifest = json.loads((root / "model.json").read_text())
-assert manifest["file"] == "libero_web_heat025.bin", manifest
+assert manifest["file"] == "libero_web_mixed_teacher.bin", manifest
+assert manifest["sha256"] == "6a9b0d594b69ab3f6a4f3f8c7608eb32cd6b18ece7d9096ce48572d901323891"
+assert (root / manifest["file"]).stat().st_size == 30623
+assert (root / "model.json").read_bytes() == (root / "project/public/model.json").read_bytes()
 assert manifest["reference"]["file"] == "libero_native_64_time.bin", manifest
 assert "report" not in manifest
 assert not (root / "browser-comparison.json").exists()
@@ -37,6 +41,9 @@ try:
             context = browser.new_context(viewport={"width": width, "height": height},
                                           is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
             page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
             page.goto(url)
             expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
             expect(page.locator("#hero")).to_have_text("Weights in 32 KB")
@@ -49,6 +56,10 @@ try:
             expect(page.locator("#statScore")).to_contain_text("Session success")
             expect(page.locator("#statScore")).not_to_contain_text("35/40")
             assert "browser-comparison.json" not in page.evaluate("Object.keys(window.pocketFiles)")
+            for policy in (manifest, manifest["reference"]):
+                embedded = b64decode(page.evaluate("name => window.pocketFiles[name]", policy["file"]), validate=True)
+                assert embedded == (root / policy["file"]).read_bytes()
+            assert b64decode(page.evaluate("window.pocketFiles['model.json']")) == (root / "model.json").read_bytes()
             expect(page.locator(".repo-link[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://fayo.ai/']")).to_be_visible()
@@ -144,16 +155,43 @@ try:
                 fresh = int(page.locator("#seed").input_value())
                 assert seed % 50 != fresh % 50
                 assert "task=10-9" in page.url
+                # The active download must contain exactly the selected model bytes.
+                def active_download(policy):
+                    with page.expect_download() as downloaded:
+                        page.locator('#policyNotes [data-do="save-active"]').click()
+                    assert downloaded.value.path().read_bytes() == (root / policy["file"]).read_bytes()
+                active_download(manifest)
                 # Switch on the same task and seed; the known reference stays unchanged.
                 page.locator("#policyLibero").click()
                 expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
                 expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["reference"]["sha256"])
                 expect(page.locator("#statScore")).to_contain_text("92.55%")
                 assert int(page.locator("#seed").input_value()) == fresh
+                active_download(manifest["reference"])
                 page.locator("#policyWeb").click()
                 expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
                 expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["sha256"])
                 assert int(page.locator("#seed").input_value()) == fresh
+                active_download(manifest)
+                # Exercise the actual Web model editor, export, apply and restore.
+                page.locator('#editCard').click()
+                editor = page.locator('#weightsText')
+                expect(editor).to_be_editable()
+                original = editor.input_value()
+                page.locator('[data-do="one-edit"]').click()
+                expect(editor).not_to_have_value(original)
+                with page.expect_download() as downloaded:
+                    page.locator('[data-do="save-edit"]').click()
+                draft = downloaded.value.path().read_bytes()
+                assert draft.startswith(b"L100v1") and draft != (root / manifest["file"]).read_bytes()
+                page.locator('[data-do="apply-edit"]').click()
+                expect(page.locator("#status")).to_have_attribute("data-phase", "playing", timeout=60000)
+                expect(page.locator("#count b")).not_to_have_text("0", timeout=30000)
+                expect(page.locator("#policyNotes")).to_have_attribute("data-sha", sha256(draft).hexdigest())
+                page.locator('[data-do="revert-edit"]').click()
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["sha256"])
+                active_download(manifest)
                 # Explicit task URLs must override the default microwave demo.
                 page.goto(url + "&task=object-0")
                 expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
@@ -161,6 +199,7 @@ try:
                 assert int(page.locator("#seed").input_value()) == 0
             page.locator("#play").click()
             expect(page.locator("#count b")).not_to_have_text("0", timeout=30000)
+            assert not errors, errors
             print(f"{width}x{height}: viewport, layout, controls, homepage link, live inference PASS")
             context.close()
         browser.close()
