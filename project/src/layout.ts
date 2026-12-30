@@ -1,5 +1,6 @@
 import {sceneTools,sunControl} from './scene-tools.ts'
 import {icon} from './icons.ts'
+import {wordmark} from './wordmark.ts'
 import {tr,en} from './locale.ts'
 
 export const by=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -30,7 +31,7 @@ export function buildLayout(){
   by('boot')?.remove()
   by('app').innerHTML=`
   <header><div class="shell nav">
-    <div class="brand"><img id="mark" alt="" width="35" height="35"><span>Pocket <b>LIBERO</b></span></div>
+    <div class="brand"><img id="mark" alt="" width="35" height="35"><span class="brand-label">${wordmark()}</span></div>
     <nav>
       ${label('about','BookOpen',tr('关于项目','About'),'link')}
       <button data-do="language" class="btn link locale" aria-label="${tr('Switch to English','切换至中文')}">${icon('Globe',17)}${tr('EN','中文')}</button>

@@ -28,6 +28,7 @@ try:
             page.goto(url)
             expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
             expect(page.locator("#hero")).to_have_text("Weights in 32 KB")
+            expect(page.get_by_role("img",name="Pocket LIBERO")).to_be_visible()
             expect(page.locator("#taskTitle")).to_have_text("Pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate.")
             assert "task=spatial-4" in page.url
             expect(page.locator(".repo-link[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
