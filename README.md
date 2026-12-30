@@ -4,6 +4,12 @@
 
 Each built-in policy fits in **under 32 KB**. At every step, the policy sees two RGB images, the robot state and a task instruction. It predicts seven controls and MuJoCo advances the scene. Rendering, inference and physics run in your browser. Training happens separately.
 
+## Demo video
+
+[![Pocket LIBERO promotional video](media/pocket-libero-poster.jpg)](media/Pocket-LIBERO.mp4)
+
+[▶ Watch the 24-second video (1080p)](media/Pocket-LIBERO.mp4) · [Try the interactive demo](https://pocketlibero.fayo.ai/)
+
 ## Publish on GitHub Pages
 
 Commit the extracted files at the repository root, including `index.html` and `.nojekyll`. In **Settings → Pages**, select **Deploy from a branch**. Choose your branch and **/ (root)**, then save. The site is already built.
