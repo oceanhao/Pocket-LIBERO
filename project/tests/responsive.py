@@ -35,6 +35,11 @@ try:
             expect(page.locator(".repo-link[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://fayo.ai/']")).to_be_visible()
+            expect(page.locator(".policy-architecture")).to_be_visible()
+            expect(page.locator(".policy-architecture")).to_contain_text("Front RGB")
+            expect(page.locator(".policy-architecture")).to_contain_text("Wrist RGB")
+            expect(page.locator(".policy-architecture")).to_contain_text("Robot action")
+            expect(page.locator(".policy-weights canvas")).to_be_visible()
             expect(page.locator(".personal-home[href='https://fayo.ai/']")).to_be_visible()
             data = page.evaluate("""() => ({
               width: innerWidth, scroll: document.documentElement.scrollWidth,

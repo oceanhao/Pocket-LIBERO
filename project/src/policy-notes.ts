@@ -1,16 +1,42 @@
 import {format,tr} from './locale.ts'
 import {icon} from './icons.ts'
 import {hitMatrix,paintMatrix} from './matrix.ts'
-import {HEAD,type Weights} from './weights.ts'
+import {HEAD,type Shape,type Weights} from './weights.ts'
+
+// Pure inline SVG: the actual active model supplies all dimensions, and no new assets are downloaded.
+function architecture(s:Shape){
+  const head=s.head==='timeline'?'Timeline MLP':s.head==='shared'?'Shared MLP':'Mixer head'
+  const node=(x:number,y:number,w:number,h:number,label:string,sub='',kind='input')=>
+    `<g class="arch-node ${kind}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>
+      <text x="${x+w/2}" y="${y+(sub?16:h/2+4)}" class="arch-label">${label}</text>
+      ${sub?`<text x="${x+w/2}" y="${y+31}" class="arch-detail">${sub}</text>`:''}</g>`
+  return `<svg class="policy-architecture" viewBox="0 0 400 163" role="img" aria-label="Front and wrist RGB go through a shared task-conditioned CNN to visual keypoints. Robot state and task embedding join feature fusion. ${head} predicts a ${s.horizon-1} by 7 action plan. Temporal blending outputs a seven-dimensional robot action.">
+    <title>Policy architecture</title>
+    <g class="arch-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M41 28V36H85V45M129 28V36H85M232 28V45M351 28V45"/>
+      <path d="M85 88V105H351V88M232 88V105M85 105H57V118"/>
+      <path d="M114 140H139M260 140H285"/>
+    </g>
+    <g class="arch-arrows"><path d="M81 40L85 46 89 40ZM228 40L232 46 236 40ZM347 40L351 46 355 40ZM53 113L57 119 61 113ZM133 136L140 140 133 144ZM279 136L286 140 279 144Z"/></g>
+    ${node(0,1,82,27,'Front RGB')}
+    ${node(88,1,82,27,'Wrist RGB')}
+    ${node(184,1,96,27,'Robot state')}
+    ${node(302,1,98,27,'Instruction')}
+    ${node(0,46,170,42,'Shared CNN (FiLM)','2 × '+s.k+' keypoints','encoder')}
+    ${node(184,46,96,42,'State MLP','8-D input','encoder')}
+    ${node(302,46,98,42,'Embedding',s.lang+'-D','encoder')}
+    ${node(0,119,114,43,'Feature fusion',s.hidden+'-D','process')}
+    ${node(140,119,120,43,head,(s.horizon-1)+' × 7 plan','process')}
+    ${node(286,119,114,43,'Robot action','7-D · blended','output')}
+  </svg><p class="arch-note">Two RGB views · task-conditioned vision · temporal action blending</p>`
+}
 
 // Use the editor's decoded, applied model. An uncommitted draft is private to the editor.
 export function policyNotes(host:HTMLElement,model:Weights){
   const {info,layers}=model
   if(host.dataset.sha===info.sha)return
   const s=info.shape,layer=layers.get(HEAD+'output_proj.weight')!
-  const head=s.head[0].toUpperCase()+s.head.slice(1)
   const dimensions=layer.dims.join(' × ')+' · '+layer.bits+' bit'
-  const stage=(label:string,shape:string)=>`<div>${label}<small>${shape}</small></div>`
   host.innerHTML=`<div class="row">
     <h2 id="insideTitle">${tr('模型一览','Inside the policy')}</h2>
     <button type="button" data-do="save-active" title="${tr('下载当前权重','Download active weights')}">
@@ -20,12 +46,7 @@ export function policyNotes(host:HTMLElement,model:Weights){
   <div class="policy-panels">
     <div>
       <h3>${icon('Layers',16)}${tr('模型结构','Architecture')}</h3>
-      <div class="policy-flow">
-        ${stage(tr('前视与腕视','Front + wrist'),'2 × 128² RGB')}
-        ${stage(tr('共享视觉网络','Shared CNN'),'2 × '+s.k+' '+tr('关键点','points'))}
-        ${stage(tr('融合状态与指令','Fuse state + text'),s.hidden+'-D')}
-        ${stage(head+' '+tr('预测','plan'),(s.horizon-1)+' × 7')}
-      </div>
+      ${architecture(s)}
     </div>
     <div class="policy-weights">
       <div class="row">

@@ -7,12 +7,6 @@
 .policy-panels>div+div{border-left:1px solid var(--line)}
 .policy-panels h3,.policy-weights .inspect{display:flex;align-items:center;gap:7px;font-weight:610;font-size:14px;line-height:20px;letter-spacing:-.01em}
 .policy-panels h3 svg{color:var(--muted)}
-.policy-flow{display:grid;gap:10px;margin-top:13px}
-.policy-flow>div{display:flex;align-items:center;font-size:13px;line-height:19px;gap:10px;position:relative}
-.policy-flow>div:before{content:'';width:7px;height:7px;flex:none;border:1.5px solid #a3a9b1;box-sizing:border-box;border-radius:50%}
-.policy-flow>div:not(:last-child):after{content:'';position:absolute;top:calc(50% + 6px);left:3px;height:17px;width:1px;background:#cbd1d7}
-.policy-flow>div:last-child:before{border-color:var(--orange);background:var(--orange)}
-.policy-flow small{color:var(--muted);margin-left:auto;font:470 11.5px var(--mono)}
 .policy-weights .row>button{font:550 12px Geist,PocketSC,sans-serif;gap:3px}
 .policy-weights canvas{width:100%;height:clamp(54px,4.5vw,70px);display:block;margin:15px 0 10px;cursor:crosshair}
 .policy-weights .legend{display:flex;align-items:center;justify-content:space-between;gap:8px;font:470 11.5px var(--mono);color:var(--muted)}
@@ -24,7 +18,7 @@
 @media(max-width:1080px){
   .policy-panels{grid-template-columns:1fr 1fr 1.15fr}
   .policy-panels>div{padding-inline:14px}
-  .policy-flow>div{font-size:12px;gap:6px}.policy-flow small,.policy-weights .legend{font-size:10px}
+  .policy-weights .legend{font-size:10px}
 }
 @media(max-width:880px){
   .policy-panels{grid-template-columns:1fr 1fr;row-gap:19px}
@@ -37,3 +31,18 @@
   .policy-notes h2{font-size:17px}.policy-notes .row>button{font-size:11px}
   .policy-panels pre{font-size:11px}
 }
+/* An accessible, responsive architecture diagram, in the original light palette. */
+.policy-architecture { display:block; width:100%; height:auto; margin:14px 0 5px; overflow:visible; }
+.arch-node rect { fill:#f3f5f6; stroke:#dce1e5; stroke-width:1; }
+.arch-node.encoder rect { fill:#f5f8fc; stroke:#dbe5f0; }
+.arch-node.process rect { fill:#f3f5f6; stroke:#dce1e5; }
+.arch-node.output rect { fill:#fff0e8; stroke:#ffc5ac; }
+.arch-label { font:560 12.5px Geist,PocketSC,sans-serif; fill:var(--ink); text-anchor:middle; }
+.arch-detail { font:450 11px var(--mono); fill:var(--muted); text-anchor:middle; }
+.output .arch-label { fill:var(--tangerine); }
+.output .arch-detail { fill:#a84a24; }
+.arch-lines { stroke:#a6afb8; stroke-width:1.4; }
+.arch-arrows { fill:#a6afb8; }
+.arch-note { color:var(--muted); font:450 10.5px/1.45 Geist,PocketSC,sans-serif; text-align:center; margin-top:7px; }
+@media(max-width:575px) { .policy-architecture { margin-top:12px; } }
+
