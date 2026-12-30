@@ -1,9 +1,8 @@
 {
-  "file": "libero_web_64.bin",
-  "sha256": "c4af1adb6d0b6d6743f6a7ec7ac3c30893480f101bcea4b4a11ee19c25dcd35c",
+  "file": "libero_web_heat025.bin",
+  "sha256": "e39b1d16c45a04f07337331c8b35c65bc0ab2fc0b9e06262608dce2298327c7d",
   "reference": {
     "file": "libero_native_64_time.bin",
     "sha256": "da853b1b4a1ee549cb0aa132f2585c6bea8a7c3ff68a269ac114e184b872b25b"
-  },
-  "report": "browser-comparison.json"
+  }
 }

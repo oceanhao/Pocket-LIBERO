@@ -1,5 +1,7 @@
 """Browser smoke test for the published static Pages bundle at phone and desktop sizes."""
 import os
+import json
+from hashlib import sha256
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +16,16 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 root = Path(__file__).resolve().parents[2]
+manifest = json.loads((root / "model.json").read_text())
+assert manifest["file"] == "libero_web_heat025.bin", manifest
+assert manifest["reference"]["file"] == "libero_native_64_time.bin", manifest
+assert "report" not in manifest
+assert not (root / "browser-comparison.json").exists()
+assert not (root / "project/public/browser-comparison.json").exists()
+for policy in (manifest, manifest["reference"]):
+    assert sha256((root / policy["file"]).read_bytes()).hexdigest() == policy["sha256"]
+    assert (root / policy["file"]).read_bytes() == (root / "project/public" / policy["file"]).read_bytes()
+
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(root)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/?seed=0&lang=en"
@@ -30,8 +42,13 @@ try:
             expect(page.locator("#hero")).to_have_text("Weights in 32 KB")
             expect(page.locator(".brand")).to_have_text("Pocket LIBERO")
             assert page.locator("html").evaluate("e => getComputedStyle(e).getPropertyValue('--paper').trim()") == "#f8f9f9"
-            expect(page.locator("#taskTitle")).to_have_text("Pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate.")
-            assert "task=spatial-4" in page.url
+            expect(page.locator("#taskTitle")).to_have_text("Put the yellow and white mug in the microwave and close it.")
+            assert "task=10-9" in page.url
+            expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["sha256"])
+            expect(page.locator("#policyWeb")).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#statScore")).to_contain_text("Session success")
+            expect(page.locator("#statScore")).not_to_contain_text("35/40")
+            assert "browser-comparison.json" not in page.evaluate("Object.keys(window.pocketFiles)")
             expect(page.locator(".repo-link[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://github.com/oceanhao/Pocket-LIBERO']")).to_be_visible()
             expect(page.locator("footer a[href='https://fayo.ai/']")).to_be_visible()
@@ -117,10 +134,31 @@ try:
                 assert data["cameraParent"] == "observations", data
                 expect(page.locator("#mobileOrbitToggle")).to_be_hidden()
             if not mobile:
-                # Explicit task URLs must override the default drawer demo.
+                # A normal visit must generate a fresh seed while both explicit task and seed win.
+                page.goto(url.split("?")[0] + "?lang=en")
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                seed = int(page.locator("#seed").input_value())
+                assert 10_000_000 <= seed < 100_000_000
+                page.reload()
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                fresh = int(page.locator("#seed").input_value())
+                assert seed % 50 != fresh % 50
+                assert "task=10-9" in page.url
+                # Switch on the same task and seed; the known reference stays unchanged.
+                page.locator("#policyLibero").click()
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["reference"]["sha256"])
+                expect(page.locator("#statScore")).to_contain_text("92.55%")
+                assert int(page.locator("#seed").input_value()) == fresh
+                page.locator("#policyWeb").click()
+                expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
+                expect(page.locator("#policyNotes")).to_have_attribute("data-sha", manifest["sha256"])
+                assert int(page.locator("#seed").input_value()) == fresh
+                # Explicit task URLs must override the default microwave demo.
                 page.goto(url + "&task=object-0")
                 expect(page.locator("#status")).to_have_attribute("data-phase", "ready", timeout=60000)
                 assert "task=object-0" in page.url
+                assert int(page.locator("#seed").input_value()) == 0
             page.locator("#play").click()
             expect(page.locator("#count b")).not_to_have_text("0", timeout=30000)
             print(f"{width}x{height}: viewport, layout, controls, homepage link, live inference PASS")

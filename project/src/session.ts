@@ -89,9 +89,9 @@ export class Session {
     const {weights,file,sha256}=params.get('policy')==='libero'&&this.benchmark?this.benchmark:this.web
     this.baseFilename=file
     this.tasks=tasks.sort((a,b)=>suites.indexOf(a.key.split('-')[0])-suites.indexOf(b.key.split('-')[0]))
-    // Default demo: a bowl retrieved from the cabinet's top drawer. Shared URLs still take precedence.
-    const key=params.get('task')??'spatial-4'
-    this.task=tasks.find(t=>t.key===key)??tasks.find(t=>t.key==='spatial-4')??tasks[0]
+    // Default demo: put the mug in the microwave and close it. Shared URLs still take precedence.
+    const key=params.get('task')??'10-9'
+    this.task=tasks.find(t=>t.key===key)??tasks.find(t=>t.key==='10-9')??tasks[0]
     this.seed=startSeed(params,this.task.count)
     this.weights=this.source=weights
     const [engine,assembly]=await Promise.all([this.engine.boot(tasks,weights,sha256),this.loadAssembly(this.task)])

@@ -16,7 +16,7 @@ Use a browser with WebGL 2 and WebAssembly. For public hosting, copy the site fi
 
 ## Three experiments
 
-1. **Repeat a start.** Pick a task and press **Run policy**. A normal visit draws a fresh seed from the clock. Press **S** for another seed or **R** to reset the same one. The official start is `seed % 50`. There are 40 tasks across Spatial, Object, Goal and Long.
+1. **Repeat a start.** The default task is **Put the yellow and white mug in the microwave and close it.** (Long 10-9). Pick any task and press **Run policy**. An explicit task in the URL takes precedence. A normal visit draws a fresh seed from the clock. Press **S** for another seed or **R** to reset the same one. The official start is `seed % 50`. There are 40 tasks across Spatial, Object, Goal and Long.
 2. **Change the scene.** Pause with **Space**. Move the sun or drop a Duck or a Doll. Open **Compare** to see both camera views and the predicted action before and after your change, at the same step. Close it and press **→** to advance. Props can collide with the robot or move out of view. Orbiting the scene leaves the front and wrist cameras fixed to their mounts.
 3. **Change the policy.** Open **Edit weights → Try one edit** to change the Z-axis output bias. Compare the first action, then choose **Apply & run**. Export the draft before refreshing if you want to keep it.
 
@@ -26,10 +26,10 @@ Scroll to **Inside the policy** under the task cards to see the active network, 
 
 Switch between **Web** and **LIBERO** under the title. Switching keeps the task and seed and resets lighting and props.
 
-- **Web** loads the [browser policy](public/libero_web_64.bin), with 49,591 parameters in 30,551 bytes. Its shared visual encoder was fine-tuned on the same poses under different lighting and occlusions. Both policies use the same action head, so the output matrices match until you edit them.
+- **Web** loads the uploaded [libero_web_heat025.bin](public/libero_web_heat025.bin), with 49,591 parameters in 30,582 bytes (SHA-256: `e39b1d16c45a04f07337331c8b35c65bc0ab2fc0b9e06262608dce2298327c7d`). The previous Web checkpoint's benchmark does not apply to this model.
 - **LIBERO** loads the [reference policy](public/libero_native_64_time.bin). Its **92.55%** result (1,851/2,000) applies only to the original Python evaluation under standard conditions. The separate [browser sample](public/validation.json) covers one official start per task.
 
-Lighting, occlusion and collisions can change outcomes. The demo scores disturbed runs separately for each policy. Select the score for evaluation details. The [paired browser report](public/browser-comparison.json) covers the same 40 starts under three conditions for each model. It uses fixed warm or cool lighting and one added geometric object in separate trials.
+Lighting, occlusion and collisions can change outcomes. The demo scores disturbed runs separately for each policy. Select the score for evaluation details. The new Web checkpoint has no published paired browser evaluation yet, so its score starts with this session's runs. The frozen LIBERO reference and its existing evaluation remain unchanged.
 
 The editor works on the tensor selected in the dropdown. **Zero** clears that tensor. Other tensors stay active. Use **Load weights** or drop a compatible `L100v1` file (`.bin`, up to 256 KiB) onto the page. The [reader](src/weights.ts) and [policy adapter](src/policy-adapter.ts) check integrity, layout and all 40 instructions. Your weights stay local. Shared links preserve the task, seed and built-in selection. Download a trace for interventions and actions.
 
